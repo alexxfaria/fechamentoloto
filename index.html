@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071a12" />
+    <title>Fechamento Loto | Lotofácil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="brand" href="#inicio"><span>15</span> Fechamento Loto</a>
+      <nav><a href="#fechamento">Fechamento</a><a href="#historico">Histórico</a><a href="#conferir">Conferir</a></nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero wrap">
+        <p class="eyebrow">LOTOFÁCIL · PLANEJAMENTO DE JOGOS</p>
+        <h1>Mais método.<br /><em>Nenhuma ilusão.</em></h1>
+        <p class="hero-copy">Monte fechamentos, analise concursos anteriores e confira seus jogos em um só lugar. Estatística organiza escolhas; não prevê sorteios.</p>
+        <a class="button primary" href="#fechamento">Criar fechamento <span>↓</span></a>
+        <div class="rule-note">15 dezenas são sorteadas entre 25. Prêmios: 11 a 15 acertos.</div>
+      </section>
+
+      <section id="fechamento" class="wrap section">
+        <div class="section-heading"><div><p class="eyebrow">01 / GERADOR</p><h2>Seu fechamento</h2></div><p>Defina a base, gere combinações de 15 dezenas e acompanhe o custo e as chances teóricas.</p></div>
+        <div class="generator-layout">
+          <div class="panel controls">
+            <label>Números na base <output id="baseCountOutput">18</output><input id="baseCount" type="range" min="15" max="25" value="18" /></label>
+            <label>Quantidade de jogos <input id="gameCount" type="number" min="1" max="300" value="12" /></label>
+            <div class="number-head"><span>Dezenas da base</span><button class="text-button" id="useStats" type="button">Usar mais frequentes</button></div>
+            <p class="mini-help">Selecione exatamente <strong id="selectionHint">18</strong> dezenas ou deixe o sistema completar pela análise importada.</p>
+            <div id="baseGrid" class="number-grid" aria-label="Dezenas da base"></div>
+            <div class="actions"><button class="button primary" id="generateBtn" type="button">Gerar jogos</button><button class="button secondary" id="randomBase" type="button">Base aleatória</button></div>
+          </div>
+          <aside class="panel summary" aria-live="polite">
+            <p class="eyebrow">RESUMO</p><div class="metric"><span>Investimento</span><strong id="totalCost">R$ 42,00</strong></div>
+            <div class="metric"><span>Jogos simples equivalentes</span><strong id="simpleEquivalent">12</strong></div>
+            <hr />
+            <p class="muted">Probabilidade aproximada de ao menos um jogo atingir:</p>
+            <div class="odds" id="odds"></div>
+            <p class="disclaimer">Aproximação para visualização. Jogos de um fechamento se sobrepõem, portanto as probabilidades reais do conjunto dependem das combinações geradas.</p>
+          </aside>
+        </div>
+        <div class="panel results" id="resultsPanel" hidden>
+          <div class="results-top"><div><p class="eyebrow">JOGOS GERADOS</p><h3 id="resultsTitle">12 jogos de 15 dezenas</h3></div><div><button class="button secondary small" id="exportTxt" type="button">Exportar TXT</button><button class="button primary small" id="exportCsv" type="button">Exportar CSV</button></div></div>
+          <p class="export-note">A CAIXA não publica um formato oficial de arquivo para importar apostas. Os arquivos servem para registro, impressão ou uso em ferramentas compatíveis; revise as dezenas antes de apostar.</p>
+          <div id="gamesList" class="games-list"></div>
+        </div>
+      </section>
+
+      <section id="historico" class="wrap section history-section">
+        <div class="section-heading"><div><p class="eyebrow">02 / DADOS</p><h2>Histórico e estatísticas</h2></div><p>Importe concursos anteriores em TXT ou CSV. Os dados ficam somente neste navegador.</p></div>
+        <div class="history-layout">
+          <div class="panel upload-panel"><label class="upload" for="historyFile"><input id="historyFile" type="file" accept=".csv,.txt,text/csv,text/plain" /><span>↑</span><strong>Importar resultados</strong><small>Uma linha por concurso, com 15 dezenas.</small></label><div class="history-actions"><span id="historyStatus">Nenhum histórico importado</span><button class="text-button danger" id="clearHistory" type="button">Limpar</button></div><p class="mini-help">Exemplo: <code>01 02 03 04 05 06 07 08 09 10 11 12 13 14 15</code></p></div>
+          <div class="panel frequency-panel"><div class="stat-head"><p class="eyebrow">FREQUÊNCIA</p><span id="drawCount">0 concursos</span></div><div id="frequencyBars" class="frequency-bars"><p class="muted">Importe resultados para ver as frequências.</p></div></div>
+        </div>
+      </section>
+
+      <section id="conferir" class="wrap section checker-section">
+        <div class="section-heading"><div><p class="eyebrow">03 / CONFERIDOR</p><h2>Confira o concurso</h2></div><p>Informe as 15 dezenas sorteadas. O sistema corrige todos os jogos gerados e mostra as faixas de acerto.</p></div>
+        <div class="panel checker"><div><label for="gamesFile">Importar jogos para conferir <input id="gamesFile" type="file" accept=".csv,.txt,text/csv,text/plain" /></label><p class="mini-help">Aceita TXT/CSV com uma linha de 15 dezenas por jogo, inclusive arquivos exportados por esta página.</p><label for="contestNumber">Número do concurso <input id="contestNumber" type="text" inputmode="numeric" placeholder="Ex.: 3456" /></label><div class="actions"><button id="fetchResultBtn" class="button secondary" type="button">Buscar resultado</button><button id="checkBtn" class="button primary" type="button">Conferir jogos</button></div><label for="drawInput">Dezenas sorteadas <textarea id="drawInput" rows="3" placeholder="Resultado será preenchido automaticamente; ou cole 15 dezenas."></textarea></label></div><div id="checkResult" class="check-result"><p class="muted">Importe ou gere seus jogos. Informe o concurso para buscar o resultado e conferir.</p></div></div>
+      </section>
+    </main>
+    <footer class="wrap"><strong>Fechamento Loto</strong><span>Ferramenta de organização e conferência. Jogue com responsabilidade. 18+</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
