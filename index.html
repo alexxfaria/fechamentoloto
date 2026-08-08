@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <style>.weighted-button{width:100%;margin-top:11px;background:#193b27;border:1px solid #6c9830;color:var(--green)}</style>
   </head>
   <body>
     <header class="topbar wrap">
@@ -35,6 +36,8 @@
             <p class="mini-help">Selecione exatamente <strong id="selectionHint">18</strong> dezenas ou deixe o sistema completar pela análise importada.</p>
             <div id="baseGrid" class="number-grid" aria-label="Dezenas da base"></div>
             <div class="actions"><button class="button primary" id="generateBtn" type="button">Gerar jogos</button><button class="button secondary" id="randomBase" type="button">Base aleatória</button></div>
+            <button class="button weighted-button" id="generateRecentBtn" type="button">Gerar aleatórios pelos últimos 30 jogos</button>
+            <p class="mini-help">Usa as frequências das dezenas nas últimas 30 linhas do histórico importado, com sorteio aleatório ponderado.</p>
           </div>
           <aside class="panel summary" aria-live="polite">
             <p class="eyebrow">RESUMO</p><div class="metric"><span>Investimento</span><strong id="totalCost">R$ 42,00</strong></div>
